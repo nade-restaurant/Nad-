@@ -49,6 +49,7 @@ h2{display:flex;align-items:center;gap:8px;border:0}h2::before{content:"";width:
 .bar{backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(0,0,0,.28)}
 a.btn{display:inline-block;text-decoration:none;border-radius:calc(var(--rd)*.75);padding:8px 14px;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 68%,#000));color:var(--acx);font-weight:600}
 pre{white-space:pre-wrap;font:inherit;margin:6px 0}
+@keyframes pulse{from{opacity:.82}to{opacity:1}}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -56,6 +57,12 @@ pre{white-space:pre-wrap;font:inherit;margin:6px 0}
 <body>
 <div class="w" id="app"></div>
 <meta name="theme-color" content="#12161c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NADÉ">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -69,12 +76,12 @@ const PH=["/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIBgoJCAkMCwoMDxoRDw4ODx8WGBMaJ
 const T={ar:{tag:"مطبخ بألف نكهة",menu:"قائمة الطعام",table:"طاولة رقم",note:"ملاحظات",ph:"مثال: بدون بصل",total:"الإجمالي",items:"صنف",ok:"تأكيد الطلب",yours:"طلباتك",
  inter:"أنا زبون",interD:"اختر رقم طاولتك (للتجربة بدل مسح الرمز):",open:"فتح القائمة",st:"أنا من فريق المطعم",stD:"لوحة الطلبات ورموز QR للطاولات.",stB:"لوحة العمال",
  intro:"امسح رمز الطاولة لفتح القائمة، والعمال يتابعون طلبك لحظيًا.",orders:"الطلبات",qr:"رموز QR",none:"لا توجد طلبات بعد.",nt:"عدد الطاولات",qrD:"اطبع الرمز وضعه على الطاولة.",
- tb:"طاولة",off:"تعذّر الاتصال بقاعدة البيانات. افتح الصفحة بحساب لديه صلاحية.",err:"حدث خطأ، حاول مجددًا.",other:"FR",design:"التصميم",report:"تقرير",themeL:"لون التصميم",cornerL:"شكل الزوايا",fontL:"نوع الخط",waL:"رقم واتساب المدير (مع رمز الدولة)",waBtn:"إرسال تقرير اليوم عبر واتساب",saveB:"حفظ",saved:"تم الحفظ ✓",copyB:"نسخ التقرير",rnd:"مستدير",shp:"حاد",sft:"ناعم جدًا",snF:"عصري",srF:"كلاسيكي",rpT:"تقرير اليوم",rpO:"عدد الطلبات",rpR:"الإيرادات",rpP:"المدفوع",rpTop:"الأكثر طلبًا",rpRt:"متوسط التقييم",rpL:"طلبات متأخرة",rpTm:"الفريق",
+ tb:"طاولة",off:"تعذّر الاتصال بقاعدة البيانات. افتح الصفحة بحساب لديه صلاحية.",err:"حدث خطأ، حاول مجددًا.",other:"FR",cSent:"✅ تم إرسال طلبك بنجاح",cWait:"⏳ بانتظار تأكيد المطعم",cConf:"✔ تم تأكيد طلبك",myTone:"رنتي",tnDef:"الافتراضية",tnD:"هذه الرنات تخص هذا الجهاز فقط وتفضَّل على اختيار المدير.",alN:"🔔 طلب جديد",alR:"🍽️ طلب جاهز للتقديم",alMore:"طلبات أخرى",ringT:"الرنات",ringD:"اختر رنة لكل حالة (تسمعها فورًا) ثم اضغط حفظ لتصل إلى كل الأجهزة.",vol:"مستوى الصوت",rNew:"طلب جديد",rReady:"طلب جاهز",rLate:"تأخير الطلب",ackB:"✔ تأكيد استلام الطلب",ackBy:"استلمه",design:"التصميم",report:"تقرير",themeL:"لون التصميم",cornerL:"شكل الزوايا",fontL:"نوع الخط",waL:"رقم واتساب المدير (مع رمز الدولة)",waBtn:"إرسال تقرير اليوم عبر واتساب",saveB:"حفظ",saved:"تم الحفظ ✓",copyB:"نسخ التقرير",rnd:"مستدير",shp:"حاد",sft:"ناعم جدًا",snF:"عصري",srF:"كلاسيكي",rpT:"تقرير اليوم",rpO:"عدد الطلبات",rpR:"الإيرادات",rpP:"المدفوع",rpTop:"الأكثر طلبًا",rpRt:"متوسط التقييم",rpL:"طلبات متأخرة",rpTm:"الفريق",
  s:{new:"جديد",prep:"قيد التحضير",ready:"جاهز",done:"تم التقديم",paid:"مدفوع"},nx:{new:"بدء التحضير",prep:"جاهز",ready:"تم التقديم",done:"تحصيل الدفع"},back:"الرئيسية",soldout:"نفد",menuT:"القائمة",avail:"متوفر",price:"السعر",mg:"المدير",sales:"المبيعات",rev:"الإيرادات",cnt:"عدد الطلبات",avg:"متوسط الطلب",top:"الأكثر طلبًا",tx:"المعاملات",rv:"التقييمات",noRv:"لا توجد تقييمات بعد.",rate:"قيّم تجربتك",cm:"تعليق (اختياري)",send:"إرسال",thx:"شكرًا لتقييمك!",addI:"إضافة صنف جديد",nmP:"اسم الصنف",addB:"إضافة",del:"حذف",today:"اليوم",week:"7 أيام",all:"الكل",login:"دخول الفريق",pickN:"اختر اسمك",pinP:"الرمز السري",enter:"دخول",logout:"خروج",wrong:"الرمز السري غير صحيح",setup:"إنشاء حساب المدير الأول",team:"الفريق",addM:"إضافة عضو",role:"الوظيفة",mineT:"معاملاتي",todayN:"اليوم",wait:"جارٍ التحميل..."},
  fr:{tag:"Une cuisine aux mille saveurs",menu:"Notre carte",table:"Table n°",note:"Remarques",ph:"Ex : sans oignon",total:"Total",items:"article(s)",ok:"Confirmer la commande",yours:"Vos commandes",
  inter:"Je suis client",interD:"Choisissez votre table (pour tester sans scanner) :",open:"Ouvrir la carte",st:"Équipe du restaurant",stD:"Tableau des commandes et QR codes des tables.",stB:"Espace équipe",
  intro:"Scannez le QR de votre table pour ouvrir la carte ; l’équipe suit votre commande en direct.",orders:"Commandes",qr:"QR codes",none:"Aucune commande pour l’instant.",nt:"Nombre de tables",qrD:"Imprimez le code et posez-le sur la table.",
- tb:"Table",off:"Base de données inaccessible. Ouvrez la page avec un compte autorisé.",err:"Une erreur est survenue, réessayez.",other:"عربي",design:"Design",report:"Rapport",themeL:"Couleur du thème",cornerL:"Forme des coins",fontL:"Police",waL:"Numéro WhatsApp du gérant (avec indicatif)",waBtn:"Envoyer le rapport du jour sur WhatsApp",saveB:"Enregistrer",saved:"Enregistré ✓",copyB:"Copier le rapport",rnd:"Arrondi",shp:"Net",sft:"Très doux",snF:"Moderne",srF:"Classique",rpT:"Rapport du jour",rpO:"Commandes",rpR:"Chiffre d’affaires",rpP:"Encaissé",rpTop:"Les plus commandés",rpRt:"Note moyenne",rpL:"Commandes en retard",rpTm:"Équipe",
+ tb:"Table",off:"Base de données inaccessible. Ouvrez la page avec un compte autorisé.",err:"Une erreur est survenue, réessayez.",other:"عربي",cSent:"✅ Votre commande est envoyée",cWait:"⏳ En attente de confirmation du restaurant",cConf:"✔ Commande confirmée",myTone:"Ma sonnerie",tnDef:"Par défaut",tnD:"Ces sonneries ne concernent que cet appareil et priment sur le choix du gérant.",alN:"🔔 Nouvelle commande",alR:"🍽️ Commande prête à servir",alMore:"autres commandes",ringT:"Sonneries",ringD:"Choisissez une sonnerie par cas (écoute immédiate), puis Enregistrer pour tous les appareils.",vol:"Volume",rNew:"Nouvelle commande",rReady:"Commande prête",rLate:"Commande en retard",ackB:"✔ Confirmer la réception",ackBy:"Reçue par",design:"Design",report:"Rapport",themeL:"Couleur du thème",cornerL:"Forme des coins",fontL:"Police",waL:"Numéro WhatsApp du gérant (avec indicatif)",waBtn:"Envoyer le rapport du jour sur WhatsApp",saveB:"Enregistrer",saved:"Enregistré ✓",copyB:"Copier le rapport",rnd:"Arrondi",shp:"Net",sft:"Très doux",snF:"Moderne",srF:"Classique",rpT:"Rapport du jour",rpO:"Commandes",rpR:"Chiffre d’affaires",rpP:"Encaissé",rpTop:"Les plus commandés",rpRt:"Note moyenne",rpL:"Commandes en retard",rpTm:"Équipe",
  s:{new:"Nouvelle",prep:"En préparation",ready:"Prête",done:"Servie",paid:"Payée"},nx:{new:"Préparer",prep:"Prête",ready:"Servie",done:"Encaisser"},back:"Accueil",soldout:"Épuisé",menuT:"Carte",avail:"Disponible",price:"Prix",mg:"Gérant",sales:"Ventes",rev:"Chiffre d’affaires",cnt:"Commandes",avg:"Panier moyen",top:"Les plus commandés",tx:"Transactions",rv:"Avis clients",noRv:"Aucun avis pour l’instant.",rate:"Notez votre expérience",cm:"Commentaire (facultatif)",send:"Envoyer",thx:"Merci pour votre avis !",addI:"Ajouter un article",nmP:"Nom de l’article",addB:"Ajouter",del:"Supprimer",today:"Aujourd’hui",week:"7 jours",all:"Tout",login:"Accès équipe",pickN:"Choisissez votre nom",pinP:"Code secret",enter:"Entrer",logout:"Sortir",wrong:"Code secret incorrect",setup:"Créer le premier compte gérant",team:"Équipe",addM:"Ajouter un membre",role:"Poste",mineT:"Mes opérations",todayN:"Aujourd’hui",wait:"Chargement..."}};
 // catégories: [ar, fr, note_ar, note_fr, "Nom:prix,Nom:Lprix|Mprix"]
 const CATS=[
@@ -114,7 +121,7 @@ async function init(){
  render();
  try{if(FIREBASE_CONFIG.projectId==="PASTE")throw 0;firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();firebase.auth().onAuthStateChanged(u=>{adminUser=u;if(u&&(!me||me.admin))me={id:"admin",name:u.email,role:"manager",admin:true};if(!u&&me&&me.admin)me=null;render()})}catch(e){db=null}
  off=!db;render();
- if(db){attach();db.doc("menu/theme").onSnapshot(d=>{cfg=d.data()||{};applyTheme();render()},()=>{});db.collection("staff").onSnapshot(s=>{staffList=s.docs.map(d=>({id:d.id,...d.data()}));staffLoaded=true;render()},()=>{staffLoaded=true;render()});db.doc("menu/state").onSnapshot(d=>{const x=d.data();ms={off:(x&&x.off)||{},price:(x&&x.price)||{},added:(x&&x.added)||[]};render()},()=>{})}
+ if(db){attach();db.collection("dishimg").onSnapshot(sn=>{dimg={};sn.docs.forEach(d=>{dimg[d.id]=d.data().d});render()},()=>{});db.doc("menu/theme").onSnapshot(d=>{cfg=d.data()||{};applyTheme();render()},()=>{});db.collection("staff").onSnapshot(s=>{staffList=s.docs.map(d=>({id:d.id,...d.data()}));staffLoaded=true;render()},()=>{staffLoaded=true;render()});db.doc("menu/state").onSnapshot(d=>{const x=d.data();ms={off:(x&&x.off)||{},price:(x&&x.price)||{},added:(x&&x.added)||[]};render()},()=>{})}
 }
 const itemsOf=c=>c.items.concat((ms.added||[]).filter(a=>a.c===c.id).map(a=>({n:a.n,v:[{l:"",p:a.p,added:a.id}]})));
 const eff=(k,p)=>ms.price[k]!=null?+ms.price[k]:p, isOff=k=>!!ms.off[k];
@@ -137,7 +144,7 @@ function render(){try{render0()}catch(e){app.textContent="Erreur : "+e.message}}
 function render0(){
  const v=view();app.replaceChildren(...head());
  if(off&&v.k!=="home")app.append(h("div",{class:"c mu"},t("off")));
- v.k==="home"?home():v.k==="cust"?customer(v.t):portal();
+ v.k==="home"?home():v.k==="cust"?customer(v.t):(portal(),alertBar());
  app.append(h("div",{class:"ft mu"},"☎ 0663350596 · Facebook : NADÈ ناضي · Instagram : @snacknadi"));
 }
 function home(){
@@ -154,17 +161,17 @@ function customer(tb){
   app.append(h("img",{src:"data:image/jpeg;base64,"+PH[c.id],alt:"",style:"width:100%;height:110px;object-fit:cover;border-radius:12px;margin:6px 0"}));const nt=lang==="ar"?c.na:c.nf;if(nt)app.append(h("div",{class:"mu"},nt));
   for(const it of itemsOf(c))for(const v of it.v){
    const key=c.id+"|"+it.n+"|"+v.l,off1=isOff(key);const pp=eff(key,v.p),q=cart[key]?cart[key].q:0,nm=it.n+(v.l?" — "+v.l:"");
-   app.append(h("div",{class:"c r"},h("div",{},h("b",{class:"nm"},nm),h("div",{class:"mu"},money(pp))),
+   app.append(h("div",{class:"c r"},h("div",{style:"display:flex;gap:10px;align-items:center"},dimg[dishId(c,it.n)]?h("img",{src:dimg[dishId(c,it.n)],alt:"",style:"width:68px;height:68px;object-fit:cover;border-radius:12px;flex:none",on:{click:()=>zoom(dimg[dishId(c,it.n)])}}):null,h("div",{},h("b",{class:"nm"},nm),h("div",{class:"mu"},money(pp)))),
     off1?h("span",{class:"mu"},t("soldout")):h("div",{class:"q"},q?h("button",{class:"g",on:{click:()=>chg(key,nm,pp,-1)}},"−"):null,q?h("b",{},String(q)):null,h("button",{on:{click:()=>chg(key,nm,pp,1)}},"+"))))}}
  app.append(h("h2",{},t("note")),h("textarea",{rows:"2",placeholder:t("ph"),on:{input:e=>note=e.target.value}},note));
  if(orders&&orders.length){app.append(h("h2",{},t("yours")));
-  for(const o of orders)app.append(h("div",{class:"c"},h("div",{class:"r"},h("span",{class:"tag "+ST[o.status]},T[lang].s[o.status]),h("span",{class:"mu"},money(o.total))),h("div",{class:"mu nm"},(o.items||[]).map(i=>i.q+"× "+i.n).join(" · ")),["ready","done","paid"].includes(o.status)?rateBox(o):null))}
+  for(const o of orders)app.append(h("div",{class:"c"},h("div",{class:"r"},h("span",{class:"tag "+ST[o.status]},stLabel(o)),h("span",{class:"mu"},money(o.total))),h("div",{class:"mu nm"},(o.items||[]).map(i=>i.q+"× "+i.n).join(" · ")),["ready","done","paid"].includes(o.status)?rateBox(o):null))}
  if(cnt)app.append(h("div",{class:"bar"},h("div",{class:"r"},h("div",{},h("b",{},t("total")+": "+money(total)),h("div",{class:"mu"},cnt+" "+t("items"))),h("button",{disabled:off?"":null,on:{click:()=>send(tb,total)}},t("ok")))));
 }
 function chg(key,n,p,d){unlock();const q=(cart[key]?cart[key].q:0)+d;if(q<=0)delete cart[key];else cart[key]={n,p,q};const y=scrollY;render();scrollTo(0,y)}
 async function send(tb,total){
  unlock();if(!db)return;const id="o"+Date.now(),items=Object.values(cart).map(x=>({n:x.n,q:x.q,p:x.p}));
- try{await db.collection("orders").doc(id).set({table:tb,items,total,note,status:"new",ts:Date.now()});cart={};note=""}catch(e){alert(t("err"))}
+ try{await db.collection("orders").doc(id).set({table:tb,items,total,note,status:"new",ts:Date.now()});cart={};note="";toast(t("cSent"))}catch(e){alert(t("err"))}
  render();
 }
 function staff(mgr){
@@ -187,7 +194,7 @@ function menuTab(mgr){
  if(mgr)addForm();
  for(const c of CATS){app.append(h("h2",{},lang==="ar"?c.ar:c.fr));
   for(const it of itemsOf(c))for(const v of it.v){const key=c.id+"|"+it.n+"|"+v.l;
-   app.append(h("div",{class:"c r"},h("b",{class:"nm"},it.n+(v.l?" — "+v.l:"")),
+   app.append(h("div",{class:"c r"},h("div",{style:"display:flex;gap:8px;align-items:center"},dimg[dishId(c,it.n)]?h("img",{src:dimg[dishId(c,it.n)],alt:"",style:"width:44px;height:44px;object-fit:cover;border-radius:10px"}):null,h("b",{class:"nm"},it.n+(v.l?" — "+v.l:"")),v===it.v[0]?imgBtn(c,it.n):null),
     h("div",{class:"q"},h("input",{type:"number",min:"0",value:String(eff(key,v.p)),style:"width:78px",on:{change:e=>{ms.price[key]=Math.max(0,+e.target.value||0);saveMs()}}}),
      h("button",{class:isOff(key)?"g":"",on:{click:()=>{if(isOff(key))delete ms.off[key];else ms.off[key]=1;saveMs()}}},isOff(key)?t("soldout"):t("avail")),v.added&&mgr?h("button",{class:"g",on:{click:()=>{ms.added=ms.added.filter(a=>a.id!==v.added);saveMs()}}},t("del")):null)))}}
 }
@@ -241,29 +248,38 @@ const rl=r=>RL[r]?RL[r][lang==="ar"?0:1]:r;
 const NX={new:"prep",prep:"ready",ready:"done",done:"paid"};
 const CAN={cook:["new","prep"],waiter:["ready"],cashier:["done"],manager:["new","prep","ready","done"]};
 const STAMP={prep:["prepBy","prepAt"],ready:["readyBy","readyAt"],done:["servedBy","servedAt"],paid:["paidBy","paidAt"]};
-const TABS={cook:["orders"],waiter:["orders"],cashier:["orders","dash"],manager:["dash","orders","menu","qr","team","design","report"]};
-const TL={orders:"orders",dash:"sales",menu:"menuT",qr:"qr",team:"team",design:"design",report:"report"};
+const TABS={cook:["orders"],waiter:["orders"],cashier:["orders","dash"],manager:["dash","orders","menu","qr","team","design","sound","report"]};
+const TL={orders:"orders",dash:"sales",menu:"menuT",qr:"qr",team:"team",design:"design",sound:"ringT",report:"report"};
 const isLate=o=>(o.status==="new"||o.status==="prep")&&Date.now()-(o.ts||0)>DELAY*60000;
 const hhmm=ts=>new Date(ts).toLocaleTimeString(lang==="ar"?"ar-MA":"fr-FR",{hour:"2-digit",minute:"2-digit"});
 async function sha(x){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}
 function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
-function tone(f,t0,d,ty){const o=ac.createOscillator(),g=ac.createGain();o.type=ty||"sine";o.frequency.value=f;o.connect(g);g.connect(ac.destination);const n=ac.currentTime+t0;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.4,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start(n);o.stop(n+d+.05)}
-const SND={new:()=>{tone(880,0,.25);tone(660,.3,.45)},ready:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.16,.3,"triangle"))},late:()=>{for(let i=0;i<5;i++)tone(i%2?420:300,i*.22,.2,"square")}};
+function tone(f,t0,d,ty){const o=ac.createOscillator(),g=ac.createGain();o.type=ty||"sine";o.frequency.value=f;o.connect(g);g.connect(ac.destination);const n=ac.currentTime+t0;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(cfg.vol||.4,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start(n);o.stop(n+d+.05)}
+const TONES={
+ new:{ding:["دينغ","Ding",[[880,0,.25,"sine"],[660,.3,.45,"sine"]]],bell:["جرس","Cloche",[[1200,0,.6,"sine"],[1800,0,.4,"sine"],[1200,.5,.6,"sine"]]],chime:["ناي","Carillon",[[523,0,.3,"triangle"],[659,.18,.3,"triangle"],[784,.36,.5,"triangle"]]],digital:["رقمي","Digital",[[1000,0,.1,"square"],[1000,.18,.1,"square"],[1400,.36,.2,"square"]]],marimba:["ماريمبا","Marimba",[[392,0,.2,"sine"],[523,.15,.2,"sine"],[659,.3,.2,"sine"],[784,.45,.4,"sine"]]]},
+ ready:{ascend:["صاعدة","Ascendante",[[523,0,.3,"triangle"],[659,.16,.3,"triangle"],[784,.32,.3,"triangle"],[1047,.48,.3,"triangle"]]],fanfare:["فانفار","Fanfare",[[523,0,.15,"square"],[523,.17,.15,"square"],[523,.34,.15,"square"],[659,.52,.4,"square"]]],soft:["هادئة","Douce",[[660,0,.5,"sine"],[880,.4,.7,"sine"]]],harp:["قيثارة","Harpe",[[262,0,.4,"sine"],[330,.1,.4,"sine"],[392,.2,.4,"sine"],[523,.3,.4,"sine"],[659,.4,.6,"sine"]]]},
+ late:{alarm:["إنذار","Alarme",[[300,0,.2,"square"],[420,.22,.2,"square"],[300,.44,.2,"square"],[420,.66,.2,"square"],[300,.88,.2,"square"]]],siren:["صفارة","Sirène",[[500,0,.4,"sawtooth"],[800,.4,.4,"sawtooth"],[500,.8,.4,"sawtooth"],[800,1.2,.4,"sawtooth"]]],buzz:["طنين","Buzzer",[[150,0,.3,"sawtooth"],[150,.4,.3,"sawtooth"],[150,.8,.3,"sawtooth"]]],beep:["صافرة","Bip",[[1000,0,.15,"square"],[1000,.25,.15,"square"],[1000,.5,.15,"square"],[1000,.75,.15,"square"]]]}};
+const DEFT={new:"ding",ready:"ascend",late:"alarm"};
+function playPat(k,id){const T0=TONES[k],p=(T0[id||myTone(k)||(cfg.snd&&cfg.snd[k])||DEFT[k]]||T0[DEFT[k]])[2];p.forEach(([f,t0,d,ty])=>tone(f,t0,d,ty))}
+const SND={new:()=>playPat("new"),ready:()=>playPat("ready"),late:()=>playPat("late")};
 function play(k){if(ac&&soundOn)try{SND[k]()}catch(e){}}
 function notify(prev,nw){
  if(!prev)return;const pm={};prev.forEach(o=>pm[o.id]=o);const v=view();
  for(const o of nw){const p=pm[o.id];
-  if(v.k==="cust"){if(p&&p.status!=="ready"&&o.status==="ready")play("ready");continue}
+  if(v.k==="cust"){if(p&&!p.ackAt&&o.ackAt)play("new");if(p&&p.status!=="ready"&&o.status==="ready")play("ready");continue}
   if(!me)continue;const r=me.role,ch=p&&p.status!==o.status;
   if(!p&&o.status==="new"&&(r==="cook"||r==="manager"))play("new");
   else if(ch&&o.status==="ready"&&(r==="waiter"||r==="manager"))play("ready");
   else if(ch&&o.status==="done"&&r==="cashier")play("ready");}
 }
-setInterval(()=>{if(!me||view().k!=="staff")return;let hit=false;
- for(const o of orders||[])if(isLate(o)&&!late[o.id]){late[o.id]=1;hit=true}
- if(hit&&["cook","waiter","manager"].includes(me.role))play("late");
- if(ptab==="orders")render()},30000);
-async function upd(id,status){if(!me)return;const[b,a]=STAMP[status]||[],d={status};if(b){d[b]=me.id;d[a]=Date.now()}
+let tick=0;
+setInterval(()=>{if(!me||view().k!=="staff")return;const now=Date.now(),O=orders||[],r=me.role;let n=0,rd=0,lt=0;tick++;
+ for(const o of O){if(o.status==="new"&&!o.ackAt)n++;if(o.status==="ready")rd++;if(isLate(o)&&!(late[o.id]&&now-late[o.id]<12e4)){late[o.id]=now;lt++}}
+ if(n&&(r==="cook"||r==="manager"))play("new");
+ else if(rd&&(r==="waiter"||r==="manager"))play("ready");
+ else if(lt&&["cook","waiter","manager"].includes(r))play("late");
+ if(ptab==="orders"&&(lt||tick%4===0))render()},8000);
+async function upd(id,status){if(!me)return;const[b,a]=STAMP[status]||[],d={status};if(b){d[b]=me.id;d[a]=Date.now()}if(status==="prep"){const o0=(orders||[]).find(x=>x.id===id);if(o0&&!o0.ackAt){d.ackBy=me.id;d.ackAt=Date.now()}}
  try{await db.collection("orders").doc(id).update(d)}catch(e){alert(t("err"))}}
 function stats(m){const O=orders||[],f={cook:"readyBy",waiter:"servedBy",cashier:"paidBy"}[m.role],mine=f?O.filter(o=>o[f]===m.id):O,d0=new Date();d0.setHours(0,0,0,0);
  return [mine.filter(o=>o.ts>=d0.getTime()).length,mine.length]}
@@ -279,7 +295,7 @@ function portal(){
   h("div",{class:"mu"},t("mineT")+" — "+t("todayN")+": "+st[0]+" · "+t("total")+": "+st[1])));
  const tb=TABS[me.role];if(!tb.includes(ptab))ptab=tb[0];
  if(tb.length>1)app.append(h("div",{class:"tabs",style:"flex-wrap:wrap"},tb.map(k=>h("button",{class:ptab===k?"":"g",on:{click:()=>{ptab=k;render()}}},t(TL[k])))));
- ptab==="dash"?dash():ptab==="menu"?menuTab(true):ptab==="qr"?qrTab():ptab==="team"?team():ptab==="design"?designTab():ptab==="report"?reportTab():board();
+ ptab==="dash"?dash():ptab==="menu"?menuTab(true):ptab==="qr"?qrTab():ptab==="team"?team():ptab==="design"?designTab():ptab==="sound"?soundTab():ptab==="mytone"?myToneTab():ptab==="report"?reportTab():board();
 }
 function adminForm(){
  const ar=lang==="ar",em=h("input",{type:"email",placeholder:"Email",autocomplete:"username",style:"direction:ltr"}),pw=h("input",{type:"password",placeholder:ar?"كلمة المرور":"Mot de passe",autocomplete:"current-password"}),msg=h("div",{class:"mu",style:"color:#e5534b"});
@@ -318,7 +334,7 @@ function board(){
    col.append(h("div",{class:"c",style:lt?"border-color:#d9534f":""},h("div",{class:"r"},h("b",{},t("tb")+" "+o.table+(lt?" ⏰":"")),h("span",{class:"mu"},hhmm(o.ts))),
     h("div",{class:"nm"},(o.items||[]).map(i=>h("div",{},i.q+"× "+i.n))),o.note?h("div",{class:"mu"},"📝 "+o.note):null,
     (o.prepBy||o.readyBy||o.servedBy)?h("div",{class:"mu"},[o.prepBy,o.readyBy,o.servedBy].filter(Boolean).map(nm).join(" › ")):null,
-    h("div",{class:"r"},h("span",{class:"mu"},money(o.total)),act.includes(s)?h("button",{on:{click:()=>upd(o.id,NX[s])}},T[lang].nx[s]):null)))}
+    h("div",{class:"r"},h("span",{class:"mu"},money(o.total)),ackBtn(o,s,act,nm))))}
   cols.append(col)}
  app.append(cols);
 }
@@ -326,9 +342,6 @@ let adminUser=null;
 let cfg={theme:"gold",r:"round",f:"sans"};
 const TH={gold:["ذهبي","Doré","#e0953f"],emerald:["زمردي","Émeraude","#3fbf8a"],ruby:["ياقوتي","Rubis","#e0556b"],ocean:["محيط","Océan","#4aa3e8"],cream:["فاتح","Crème","#b8651b"]};
 function applyTheme(){const r=document.documentElement;r.dataset.theme=cfg.theme||"gold";r.dataset.r=cfg.r||"round";r.dataset.f=cfg.f||"sans"}
-try{const mf={name:"NADÉ ناضي",short_name:"NADÉ",display:"standalone",start_url:location.pathname,background_color:"#12161c",theme_color:"#12161c",icons:[{src:LOGO,sizes:"180x180",type:"image/png"}]};
-const ml=document.createElement("link");ml.rel="manifest";ml.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/manifest+json"}));document.head.append(ml)}catch(e){}
-for(const[rel,sz]of[["icon",""],["apple-touch-icon","180x180"]]){const l=document.createElement("link");l.rel=rel;l.href=LOGO;if(sz)l.sizes=sz;document.head.append(l)}
 function designTab(){
  const pick=(k,v)=>{cfg={...cfg,[k]:v};applyTheme();render()};
  const grp=(title,key,def,opts)=>h("div",{class:"c"},h("b",{},title),h("div",{class:"q",style:"flex-wrap:wrap;margin-top:8px"},opts.map(([v,l,c])=>h("button",{class:(cfg[key]||def)===v?"":"g",style:c?"border-color:"+c:"",on:{click:()=>pick(key,v)}},l))));
@@ -354,6 +367,66 @@ function reportTab(){
  app.append(h("div",{class:"c"},h("pre",{},tx)),
   h("div",{class:"q",style:"flex-wrap:wrap"},h("a",{class:"btn",href,target:"_blank",rel:"noopener"},"🟢 "+t("waBtn")),
    h("button",{class:"g",on:{click:()=>{try{navigator.clipboard.writeText(tx)}catch(e){}}}},t("copyB"))));
+}
+try{if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}
+let dip=null;
+const isApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+function instDone(){try{return localStorage.getItem("nadeInst")==="1"}catch(e){return false}}
+function showInstall(ios){
+ if(isApp||instDone()||document.getElementById("inst"))return;
+ const ar=lang==="ar",bar=h("div",{id:"inst",style:"position:fixed;top:8px;left:8px;right:8px;z-index:60;background:var(--card);border:1px solid var(--ac);border-radius:var(--rd);padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4)"},
+  h("img",{src:LOGO,style:"width:38px;height:38px;border-radius:50%"}),
+  h("div",{style:"flex:1;font-size:14px"},ios?(ar?"للتثبيت: اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»":"Pour installer : Partager puis « Sur l’écran d’accueil »"):(ar?"ثبّت تطبيق ناضي على شاشة هاتفك":"Installer l’application NADÉ")),
+  ios?null:h("button",{on:{click:async()=>{try{dip.prompt();await dip.userChoice}catch(e){}bar.remove()}}},ar?"تثبيت":"Installer"),
+  h("button",{class:"g",on:{click:()=>{try{localStorage.setItem("nadeInst","1")}catch(e){}bar.remove()}}},"✕"));
+ document.body.append(bar);
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;showInstall(false)});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!isApp)setTimeout(()=>showInstall(true),3000);
+let dimg={};
+const dishId=(c,n)=>{let x=5381;for(const ch of n)x=((x<<5)+x+ch.charCodeAt(0))>>>0;return c.id+"_"+x.toString(36)};
+function zoom(src){const o=h("div",{style:"position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:90;display:flex;align-items:center;justify-content:center"},h("img",{src,alt:"",style:"max-width:94%;max-height:82%;border-radius:14px"}));o.addEventListener("click",()=>o.remove());document.body.append(o)}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=480,r=Math.min(1,w/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*r);cv.height=Math.round(im.height*r);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);let q=.72,d=cv.toDataURL("image/jpeg",q);while(d.length>120000&&q>.35){q-=.1;d=cv.toDataURL("image/jpeg",q)}URL.revokeObjectURL(u);ok(d)};im.onerror=no;im.src=u})}
+function imgBtn(c,name){
+ const id=dishId(c,name),inp=h("input",{type:"file",accept:"image/*",style:"display:none"});
+ inp.addEventListener("change",async()=>{const f=inp.files[0];if(!f)return;try{const d=await shrink(f);await db.collection("dishimg").doc(id).set({d})}catch(e){alert(t("err"))}});
+ return h("span",{},inp,h("button",{class:"g",on:{click:()=>inp.click()}},"📷"),dimg[id]?h("button",{class:"g",on:{click:()=>db.collection("dishimg").doc(id).delete()}},"🗑"):null);
+}
+async function ack(id){unlock();try{await db.collection("orders").doc(id).update({ackBy:me.id,ackAt:Date.now()})}catch(e){alert(t("err"))}}
+function ackBtn(o,s,act,nm){
+ const out=[];
+ if(s==="new"&&act.includes("new")){
+  if(o.ackAt)out.push(h("span",{class:"mu"},t("ackBy")+" "+(nm(o.ackBy)||"")));
+  else out.push(h("button",{style:"background:#d9534f;color:#fff",on:{click:()=>ack(o.id)}},t("ackB")));
+ }
+ if(act.includes(s))out.push(h("button",{on:{click:()=>upd(o.id,NX[s])}},T[lang].nx[s]));
+ return out;
+}
+function soundTab(){
+ const ok=h("span",{class:"mu"});
+ const grp=(k,lab)=>h("div",{class:"c"},h("b",{},t(lab)),h("div",{class:"q",style:"flex-wrap:wrap;margin-top:8px"},Object.entries(TONES[k]).map(([id,v])=>h("button",{class:((cfg.snd&&cfg.snd[k])||DEFT[k])===id?"":"g",on:{click:()=>{unlock();cfg={...cfg,snd:{...(cfg.snd||{}),[k]:id}};setTimeout(()=>playPat(k,id),60);render()}}},"🔔 "+v[lang==="ar"?0:1]))));
+ const vol=h("input",{type:"range",min:"0.1",max:"1",step:"0.1",value:String(cfg.vol||.4),style:"width:100%",on:{input:e=>{cfg.vol=+e.target.value},change:()=>{unlock();playPat("new")}}});
+ app.append(h("p",{class:"mu"},t("ringD")),grp("new","rNew"),grp("ready","rReady"),grp("late","rLate"),h("div",{class:"c"},h("b",{},t("vol")),vol),
+  h("div",{class:"c r"},h("button",{on:{click:async()=>{try{await db.doc("menu/theme").set(cfg);ok.textContent=t("saved")}catch(e){alert(t("err"))}}}},t("saveB")),ok));
+}
+const myTone=k=>{try{return JSON.parse(localStorage.getItem("nadeSnd")||"{}")[k]||null}catch(e){return null}};
+function setMyTone(k,id){try{const o=JSON.parse(localStorage.getItem("nadeSnd")||"{}");if(id)o[k]=id;else delete o[k];localStorage.setItem("nadeSnd",JSON.stringify(o))}catch(e){}}
+Object.values(TABS).forEach(a=>{if(!a.includes("mytone"))a.push("mytone")});TL.mytone="myTone";
+const stLabel=o=>o.status==="new"?(o.ackAt?t("cConf"):t("cWait")):T[lang].s[o.status];
+function toast(m){const e=h("div",{style:"position:fixed;top:12px;left:12px;right:12px;z-index:95;background:#2f8f5b;color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.4)"},m);document.body.append(e);setTimeout(()=>e.remove(),4500)}
+function alertBar(){
+ if(!me||view().k!=="staff")return;
+ const r=me.role,O=orders||[],nw=(r==="cook"||r==="manager")?O.filter(o=>o.status==="new"&&!o.ackAt):[],rd=(r==="waiter"||r==="manager")?O.filter(o=>o.status==="ready"):[];
+ const o=nw[0]||rd[0];if(!o)return;const isN=!!nw[0],more=nw.length+rd.length-1;
+ app.append(h("div",{id:"alertbar",style:"position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:70;background:#b3261e;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.5);animation:pulse .8s infinite alternate"},
+  h("div",{style:"flex:1"},h("b",{},t(isN?"alN":"alR")+" — "+t("tb")+" "+o.table),more>0?h("div",{style:"font-size:12px;opacity:.9"},"+"+more+" "+t("alMore")):null),
+  h("button",{style:"background:#fff;color:#b3261e;font-weight:700",on:{click:()=>{unlock();isN?ack(o.id):upd(o.id,"done")}}},isN?t("ackB"):T[lang].nx.ready)));
+}
+function myToneTab(){
+ const grp=(k,lab)=>h("div",{class:"c"},h("b",{},t(lab)),h("div",{class:"q",style:"flex-wrap:wrap;margin-top:8px"},
+  h("button",{class:myTone(k)?"g":"",on:{click:()=>{setMyTone(k,null);unlock();setTimeout(()=>playPat(k),60);render()}}},t("tnDef")),
+  Object.entries(TONES[k]).map(([id,v])=>h("button",{class:myTone(k)===id?"":"g",on:{click:()=>{setMyTone(k,id);unlock();setTimeout(()=>playPat(k,id),60);render()}}},"🔔 "+v[lang==="ar"?0:1]))));
+ app.append(h("p",{class:"mu"},t("tnD")),grp("new","rNew"),grp("ready","rReady"),grp("late","rLate"));
 }
 init();
 </script>
