@@ -3,10 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NADÉ ناضي</title><meta name="theme-color" content="#12161c">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="1797033878222_icon-512.png">
-<link rel="apple-touch-icon" href="1797033878222_icon-512.png">
+<title>NADÉ ناضي</title>
 <style>
 :root{--bg:#12161c;--card:#1b2029;--tx:#f3ece0;--mu:#9a9183;--ac:#e0953f;--acx:#12161c;--ln:#2d3440;--ok:#4fbf85;--wn:#e8b441;color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -61,8 +58,8 @@ pre{white-space:pre-wrap;font:inherit;margin:6px 0}
 <div class="w" id="app"></div>
 <meta name="theme-color" content="#12161c">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="1797033878222_icon-512.png">
+<link rel="apple-touch-icon" href="1797033878222_icon-512.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NADÉ">
@@ -111,6 +108,7 @@ const CATS=[
  return {n,v:v.split("|").map(x=>{const m=x.match(/^(\D*)(\d+)$/);return {l:m[1],p:+m[2]}})}})}));
 const ST={new:"s-new",prep:"s-prep",ready:"s-ready",done:"s-done",paid:"s-paid"};
 const app=document.getElementById("app");
+const _ap=app.append.bind(app);app.append=(...a)=>_ap(...a.flat(Infinity).filter(x=>x!=null&&x!==false));
 let ms={off:{},price:{},added:[]},lang="ar",orders=null,cart={},note="",db=null,off=false,unsub=null,tab="orders",nTables=8;
 const t=k=>T[lang][k];
 
